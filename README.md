@@ -83,8 +83,17 @@ Threshold comparisons were also explored to understand the trade-off between ide
 - **Backend:** FastAPI validates incoming data and provides the prediction endpoint.
 - **Model:** Scikit-learn pipeline processes customer information and generates predictions.
 
-## Running the Project
+## Live Demo
 
+The application is deployed on Render and can be accessed here:
+
+- **Live Application (React):** https://credit-card-default-frontend.onrender.com
+- **Backend API:** https://credit-card-default-api-zba4.onrender.com
+- **API Documentation (FastAPI):** https://credit-card-default-api-zba4.onrender.com/docs
+
+Note: The backend uses Render's free plan and may take a little time to start after a period of inactivity.
+
+## Running the Project
 ### 1. Clone the repository
 
 ```bash
