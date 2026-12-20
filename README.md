@@ -88,7 +88,7 @@ Threshold comparisons were also explored to understand the trade-off between ide
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mgcavero04/credit-card-default-prediction.git
 cd credit-card-default-prediction
 ```
 
