@@ -14,7 +14,7 @@ app = FastAPI(
 
 app.add_middleware( # Configure CORS in FastAPI
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173","https://credit-card-default-api-zba4.onrender.com/"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
