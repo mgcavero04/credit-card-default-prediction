@@ -1,0 +1,292 @@
+
+/* =========================================
+   GENERAL PAGE STYLING
+========================================= */
+
+/* Applies consistent sizing to all elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Main page styling */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f5f9;
+  color: #263445;
+}
+
+/* Main application container */
+.app-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  color: #183153;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #64748b;
+}
+
+
+/* =========================================
+   MAIN FORM LAYOUT
+========================================= */
+
+/* Creates two main columns for the form sections */
+.prediction-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Individual form sections */
+.form-section {
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+  padding-bottom: 20px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section h2 {
+  color: #24476b;
+  font-size: 20px;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+/* Personal Information spans both main columns */
+.personal-section {
+  grid-column: 1 / -1;
+}
+
+/* Personal information uses three columns */
+.personal-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =========================================
+   INPUT FIELDS AND LABELS
+========================================= */
+
+/* Organizes the input fields into two columns */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* Individual input and label containers */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Input labels */
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Input fields and dropdown menus */
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  background-color: white;
+  color: #263445;
+}
+
+/* Highlights the input when selected */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================
+   MONTHLY BILLS AND PAYMENTS
+========================================= */
+
+/* Both sections use the same two-column layout */
+.form-section:not(.personal-section):not(.repayment-section) {
+  min-width: 0;
+}
+
+
+/* =========================================
+   REPAYMENT HISTORY
+========================================= */
+
+/* Repayment History spans both main columns */
+.repayment-section {
+  grid-column: 1 / -1;
+}
+
+/* Repayment History uses three columns */
+.repayment-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Explanation under Repayment History heading */
+.section-description {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   PREDICTION BUTTON
+========================================= */
+
+/* Button spans the full width of the form */
+.predict-button {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 7px;
+  background-color: #245b91;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Button hover effect */
+.predict-button:hover {
+  background-color: #194674;
+}
+
+/* Disabled button while prediction is processing */
+.predict-button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   PREDICTION RESULTS AND ERRORS
+========================================= */
+
+.prediction-result,
+.error-message {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Blue border for prediction results */
+.prediction-result {
+  border-left: 5px solid #2563eb;
+}
+
+/* Red border for errors */
+.error-message {
+  border-left: 5px solid #dc2626;
+}
+
+/* Explanation below the prediction */
+.result-disclaimer {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.page-footer {
+  text-align: center;
+  margin: 25px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Adjusts the layout for smaller screens */
+@media (max-width: 700px) {
+
+  .app-container {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  /* Main form becomes one column */
+  .prediction-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  /* All input groups become one column */
+  .form-grid,
+  .personal-grid,
+  .repayment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sections no longer need to span two columns */
+  .personal-section,
+  .repayment-section {
+    grid-column: 1;
+  }
+
+  /* Button occupies the single column */
+  .predict-button {
+    grid-column: 1;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+}
