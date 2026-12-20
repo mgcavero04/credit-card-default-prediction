@@ -12,9 +12,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.add_middleware( # Configure CORS in FastAPI
+app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173","https://credit-card-default-frontend.onrender.com"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://credit-card-default-frontend.onrender.com"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
