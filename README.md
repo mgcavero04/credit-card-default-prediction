@@ -86,8 +86,7 @@ Threshold comparisons were also explored to understand the trade-off between ide
 
 ## Application Architecture
 
-The application uses a React frontend, FastAPI backend, and a trained
-machine learning model to predict credit card default.
+The application uses a React frontend, FastAPI backend, and a trained machine learning model to predict credit card default.
 
 ```mermaid
 flowchart LR
@@ -97,9 +96,10 @@ flowchart LR
     D --> C
     C -->|Prediction JSON| B
     B --> E[Display Prediction]
-` ``` `
+```
 
 ## Live Demo
+
 
 The application is deployed on Render and can be accessed here:
 
