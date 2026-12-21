@@ -14,6 +14,7 @@ The prediction is presented as:
 - Default or No Default
 - Estimated default probability
 
+
 ## Technologies Used
 
 - **Python** – Data analysis and machine learning
@@ -82,6 +83,21 @@ Threshold comparisons were also explored to understand the trade-off between ide
 - **Frontend:** React collects customer information and displays prediction results.
 - **Backend:** FastAPI validates incoming data and provides the prediction endpoint.
 - **Model:** Scikit-learn pipeline processes customer information and generates predictions.
+
+## Application Architecture
+
+The application uses a React frontend, FastAPI backend, and a trained
+machine learning model to predict credit card default.
+
+```mermaid
+flowchart LR
+    A[User] --> B[React Frontend]
+    B -->|HTTP POST| C[FastAPI Backend]
+    C --> D[ML Model]
+    D --> C
+    C -->|Prediction JSON| B
+    B --> E[Display Prediction]
+` ``` `
 
 ## Live Demo
 
