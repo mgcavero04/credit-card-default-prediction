@@ -1,10 +1,12 @@
 # Credit Card Default Prediction
 
-An educational machine learning project that predicts the likelihood of credit card default using customer financial and repayment information.
+An end-to-end full-stack machine learning web application that predicts credit card default risk using customer financial and repayment data. Built with a **Python (FastAPI)** REST API, a **Scikit-learn** classification pipeline, automated **Pytest** validation, and a **React** frontend.
 
-The project combines a **Python machine learning model**, a **FastAPI backend**, and a **React frontend** to create an interactive prediction application.
+🚀 **[Live Web App (React)](https://credit-card-default-frontend.onrender.com)** | ⚙️ **[Interactive API Docs (FastAPI)](https://credit-card-default-api-zba4.onrender.com/docs)**  
+*(Note: Hosted on Render's free tier—please allow ~30–45 seconds for the backend server to wake up on your first request.)*
 
-> **Disclaimer:** This project is for educational purposes only. It is not intended for real lending decisions or financial risk assessments.
+> **Disclaimer:** This project is for portfolio and demonstration purposes only and is not intended for real lending or financial risk decisions.
+
 
 ## Project Overview
 
@@ -16,15 +18,11 @@ The prediction is presented as:
 
 
 ## Technologies Used
-
-- **Python** – Data analysis and machine learning
-- **Pandas / NumPy** – Data processing
-- **Scikit-learn** – Model training and evaluation
-- **Matplotlib / Seaborn** – Data visualization
-- **Joblib** – Model persistence
-- **FastAPI** – Backend API
-- **React** – Frontend interface
-- **Vite** – Frontend development environment
+* **Backend & API:** Python, FastAPI, Uvicorn, Pydantic
+* **Machine Learning & Data:** Scikit-learn, Pandas, NumPy, Joblib
+* **Testing:** Pytest
+* **Frontend:** React, Vite, JavaScript
+* **Deployment:** Render
 
 ## Dataset
 
@@ -78,36 +76,18 @@ These results illustrate the challenges of predicting an imbalanced target varia
 
 Threshold comparisons were also explored to understand the trade-off between identifying more default cases and increasing false positive predictions.
 
-## Application Architecture
-
-- **Frontend:** React collects customer information and displays prediction results.
-- **Backend:** FastAPI validates incoming data and provides the prediction endpoint.
-- **Model:** Scikit-learn pipeline processes customer information and generates predictions.
-
-## Application Architecture
-
-The application uses a React frontend, FastAPI backend, and a trained machine learning model to predict credit card default.
+## System Architecture
+The React frontend collects customer financial inputs and sends an HTTP POST request to the FastAPI backend. FastAPI validates the payload using Pydantic schemas, runs the data through the serialized Scikit-learn preprocessing and Logistic Regression pipeline, and returns the classification and probability score as JSON.
 
 ```mermaid
 flowchart LR
     A[User] --> B[React Frontend]
-    B -->|HTTP POST| C[FastAPI Backend]
-    C --> D[ML Model]
-    D --> C
-    C -->|Prediction JSON| B
-    B --> E[Display Prediction]
+    B -->|HTTP POST / JSON| C[FastAPI Backend]
+    C -->|Pydantic Validation| D[Scikit-learn Pipeline]
+    D -->|Prediction & Probability| C
+    C -->|JSON Response| B
+    B --> E[Risk Assessment UI]
 ```
-
-## Live Demo
-
-
-The application is deployed on Render and can be accessed here:
-
-- **Live Application (React):** https://credit-card-default-frontend.onrender.com
-- **Backend API:** https://credit-card-default-api-zba4.onrender.com
-- **API Documentation (FastAPI):** https://credit-card-default-api-zba4.onrender.com/docs
-
-Note: The backend uses Render's free plan and may take a little time to start after a period of inactivity.
 
 ## Running the Project
 ### 1. Clone the repository
@@ -186,6 +166,16 @@ credit-card-default-prediction/
 - Predicted probabilities have not been independently calibrated.
 - Threshold comparisons were exploratory and performed using the same test split.
 
+### 5. Run Automated Tests
+From the project root:
+```bash
+pytest
+```
+
 ## Future Improvements
+* **TypeScript Migration:** Convert the React frontend (`App.jsx`) to TypeScript (`.tsx`) for end-to-end type safety matching Pydantic backend schemas.
+* **Containerization:** Add a `Dockerfile` and `docker-compose.yml` to streamline multi-container deployment.
+* **CI/CD Pipeline:** Configure GitHub Actions to automatically run `pytest` on every pull request.
+
 
 This project demonstrates an end-to-end machine learning workflow, from data analysis and model training to API development and frontend integration.
