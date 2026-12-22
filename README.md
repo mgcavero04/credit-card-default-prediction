@@ -83,7 +83,7 @@ The React frontend collects customer financial inputs and sends an HTTP POST req
 flowchart LR
     A[User] --> B[React Frontend]
     B -->|HTTP POST / JSON| C[FastAPI Backend]
-    C -->|Pydantic Validation| D[Scikit-learn Pipeline]
+    C --->|&nbsp;&nbsp;Pydantic Validation&nbsp;&nbsp;| D[Scikit-learn Pipeline]
     D -->|Prediction & Probability| C
     C -->|JSON Response| B
     B --> E[Risk Assessment UI]
